@@ -6,6 +6,7 @@
         保持与原 TioUi 控件行为一致，视觉资源跟随 Fluent 主题。
     -->
     <ResourceDictionary.MergedDictionaries>
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/PortedShared.axaml" />
         <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/NavMenuStyles.axaml" />
         <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/FormStyles.axaml" />
         <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/DescriptionsStyles.axaml" />

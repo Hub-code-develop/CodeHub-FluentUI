@@ -1,0 +1,80 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      移植控件的共享资源补齐。
+      TioUi 控件模板引用了大量原本定义在它自己共享主题（Semi Design 色板 +
+      Light/Dark）里的 key；移植时只带了控件级 ControlTheme，这些 key 缺失会导致
+      DynamicResource 解析失败 → 背景透明、文字无色（看不清面板内容）。
+      这里用 Fluent 系统资源给出语义等价的定义：背景不透明、文字有对比度、
+      明暗主题自动跟随 FluentAvaloniaTheme。
+    -->
+
+    <!-- 圆角 / 尺寸 / 字体 -->
+    <CornerRadius x:Key="TioCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="SemiBorderRadius">6</CornerRadius>
+    <FontWeight x:Key="TioFontWeight">Normal</FontWeight>
+    <system:Double x:Key="TioFontSize">14</system:Double>
+    <Thickness x:Key="TreeViewItemIconMargin">8 0</Thickness>
+    <Thickness x:Key="TreeViewItemPadding">0 4 8 4</Thickness>
+    <x:Double x:Key="ComboBoxDefaultHeight">32</x:Double>
+    <x:Double x:Key="ComboBoxSmallHeight">24</x:Double>
+    <x:Double x:Key="ComboBoxLargeHeight">40</x:Double>
+    <x:Double x:Key="ComboBoxIconSize">12</x:Double>
+    <Thickness x:Key="ComboBoxSelectorDefaultPadding">12 0 0 0</Thickness>
+    <Thickness x:Key="ComboBoxPopupBorderMargin">4</Thickness>
+    <Thickness x:Key="ComboBoxPopupBorderPadding">0 4</Thickness>
+    <Thickness x:Key="ComboBoxPopupBorderThickness">1</Thickness>
+    <CornerRadius x:Key="ComboBoxSelectorCornerRadius">3</CornerRadius>
+    <CornerRadius x:Key="ComboBoxPopupBoxCornerRadius">6</CornerRadius>
+
+    <!-- 背景（不透明、跟随 Fluent 明暗主题）-->
+    <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="{DynamicResource ControlFillColorDefault}" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="{DynamicResource ControlFillColorTertiary}" />
+    <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="{DynamicResource ControlFillColorDisabled}" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="{DynamicResource ControlStrokeColorDefault}" />
+    <SolidColorBrush x:Key="ComboBoxDisabledForeground" Color="{DynamicResource TextFillColorDisabled}" />
+    <SolidColorBrush x:Key="PopupBackgroundColor" Color="{DynamicResource ControlFillColorDefault}" />
+    <SolidColorBrush x:Key="PopupBorderBrush" Color="{DynamicResource ControlStrokeColorDefault}" />
+    <SolidColorBrush x:Key="SukiBorderBrush" Color="{DynamicResource ControlStrokeColorDefault}" />
+    <SolidColorBrush x:Key="TreeViewItemDefaultBackground" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemDefaultForeground" Color="{DynamicResource TextFillColorPrimary}" />
+
+    <!-- 前景 / 文本（保证对比度）-->
+    <SolidColorBrush x:Key="ForegroundColor" Color="{DynamicResource TextFillColorPrimary}" />
+    <SolidColorBrush x:Key="InnerForegroundColor" Color="{DynamicResource TextFillColorSecondary}" />
+    <SolidColorBrush x:Key="DisabledForegroundColor" Color="{DynamicResource TextFillColorDisabled}" Opacity="0.7" />
+    <SolidColorBrush x:Key="TextBoxInnerForeground" Color="{DynamicResource TextFillColorSecondary}" />
+
+    <!-- Semi 色板别名（移植控件模板用 StaticResource 引用）-->
+    <SolidColorBrush x:Key="SemiColorFill0" Color="{DynamicResource ControlFillColorDefault}" />
+    <SolidColorBrush x:Key="SemiColorFill1" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="SemiColorFill2" Color="{DynamicResource ControlFillColorTertiary}" />
+    <SolidColorBrush x:Key="SemiColorDisabledText" Color="{DynamicResource TextFillColorDisabled}" />
+    <SolidColorBrush x:Key="SemiColorDangerLight" Color="{DynamicResource ControlFillColorDefault}" />
+    <SolidColorBrush x:Key="SemiColorDangerLightActive" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="SemiColorDanger" Color="#FFC42B1C" />
+    <Color x:Key="SemiRed0Color">#FFFDF3F3</Color>
+    <Color x:Key="SemiRed2Color">#FFF8C6C0</Color>
+    <Color x:Key="SemiRed5Color">#FFC42B1C</Color>
+
+    <!-- 校验错误背景 -->
+    <SolidColorBrush x:Key="DataValidationErrorsBackground" Color="{DynamicResource ControlFillColorDefault}" />
+    <SolidColorBrush x:Key="DataValidationErrorsPointerOverBackground" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="DataValidationErrorsPressedBackground" Color="{DynamicResource ControlFillColorTertiary}" />
+    <SolidColorBrush x:Key="DataValidationErrorsSelectedBackground" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="DataValidationErrorsSelectedBorderBrush" Color="#FFC42B1C" />
+
+    <!-- 图标几何（下拉箭头 / 关闭按钮）-->
+    <StreamGeometry x:Key="AngleDown">M0,0 L8,8 L16,0 Z</StreamGeometry>
+    <StreamGeometry x:Key="AngleUp">M0,8 L8,0 L16,8 Z</StreamGeometry>
+    <PathGeometry x:Key="ComboBoxIcon" Figures="F1 M384,512z M0,0z M169.4,374.6C181.9,387.1,202.2,387.1,214.7,374.6L374.7,214.6C387.2,202.1 387.2,181.8 374.7,169.3 362.2,156.8 341.8,156.8 329.3,169.3L192,306.6 54.7,169.3C42.2,156.8 21.8,156.8 9.3,169.3-3.2,181.8-3.2,202.1 9.3,214.6L169.4,374.6C181.9,387.1 202.2,387.1 214.7,374.6z" />
+    <StreamGeometry x:Key="Close">M18.3 5.7 L5.7 18.3 M5.7 5.7 L18.3 18.3</StreamGeometry>
+
+    <!-- 弹层阴影 / 动画生成器（模板引用但不影响可读性，给占位）-->
+    <system:Double x:Key="PopupBoxShadow">0</system:Double>
+</ResourceDictionary>
