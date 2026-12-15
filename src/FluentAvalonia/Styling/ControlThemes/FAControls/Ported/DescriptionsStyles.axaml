@@ -1,0 +1,190 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:fa="using:FluentAvalonia.UI.Controls" xmlns:tioc="using:TioUi.Common.Classes" xmlns:tioh="using:TioUi.Common.Helpers" xmlns:tiocv="using:TioUi.Common.Converter" xmlns:tiohelp="using:TioUi.Common.Classes" xmlns:tiohelp2="using:TioUi.Common.Helpers" xmlns:tiohelp3="using:TioUi.Common.Converter"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="20">
+            <Border Theme="{DynamicResource CardBorder}">
+                <fa:FADescriptions
+                    ItemAlignment="Center"
+                    LabelPosition="Top"
+                    Orientation="Horizontal">
+                    <fa:FADescriptionsItem Content="1,480,000" Label="实际用户数量" />
+                    <fa:FADescriptionsItem Content="98%" Label="7天留存" />
+                    <fa:FADescriptionsItem Content="3级" Label="安全等级" />
+                </fa:FADescriptions>
+            </Border>
+        </StackPanel>
+    </Design.PreviewWith>
+    <x:Double x:Key="DescriptionsLineHeight">20</x:Double>
+    <FontWeight x:Key="DescriptionsValueFontWeight">600</FontWeight>
+    <x:Double x:Key="DescriptionsKeySmallFontSize">12</x:Double>
+    <x:Double x:Key="DescriptionsValueSmallFontSize">16</x:Double>
+    <x:Double x:Key="DescriptionsKeyMediumFontSize">14</x:Double>
+    <x:Double x:Key="DescriptionsValueMediumFontSize">20</x:Double>
+    <x:Double x:Key="DescriptionsKeyLargeFontSize">14</x:Double>
+    <x:Double x:Key="DescriptionsValueLargeFontSize">28</x:Double>
+    <Thickness x:Key="DescriptionsKeyPadding">0 0 24 0</Thickness>
+    <Thickness x:Key="DescriptionsItemMargin">0 0 0 12</Thickness>
+    <Thickness x:Key="DescriptionsValueSmallMargin">0 0 48 0</Thickness>
+    <Thickness x:Key="DescriptionsValueMediumMargin">0 0 60 0</Thickness>
+    <Thickness x:Key="DescriptionsValueLargeMargin">0 0 80 0</Thickness>
+    <Thickness x:Key="DescriptionsKeySmallMargin">0</Thickness>
+    <Thickness x:Key="DescriptionsKeyMediumMargin">0 0 0 4</Thickness>
+    <Thickness x:Key="DescriptionsKeyLargeMargin">0 0 0 4</Thickness>
+    <Thickness x:Key="DescriptionsKeyPlainMargin">0 0 8 0</Thickness>
+    <Thickness x:Key="ThicknessCardBorderThickness">1</Thickness>
+
+    <!--  主题区分的资源  -->
+    <ResourceDictionary.MergedDictionaries>
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/DescriptionsColors.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme TargetType="fa:FADescriptions" x:Key="{x:Type fa:FADescriptions}">
+        <Setter Property="Grid.IsSharedSizeScope" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="fa:FADescriptions">
+                <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:fixed-width">
+            <Setter Property="Grid.IsSharedSizeScope" Value="True" />
+        </Style>
+        <Style Selector="^[Orientation=Horizontal]">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <fa:FAColumnWrapPanel />
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme TargetType="fa:FADescriptionsItem" x:Key="{x:Type fa:FADescriptionsItem}">
+        <Style Selector="^:horizontal">
+            <Setter Property="Template">
+                <ControlTemplate TargetType="fa:FADescriptionsItem">
+                    <Grid Margin="{DynamicResource DescriptionsItemMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition SharedSizeGroup="Label" Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Label
+                            Content="{TemplateBinding Label}"
+                            ContentTemplate="{TemplateBinding LabelTemplate}"
+                            Foreground="{DynamicResource InnerForegroundColor}"
+                            Grid.Column="0"
+                            Name="{x:Static fa:FALabeledContentControl.PART_Label}"
+                            TextBlock.LineHeight="{DynamicResource DescriptionsLineHeight}"
+                            Width="{TemplateBinding LabelWidth}" />
+                        <TextBlock
+                            Foreground="{DynamicResource InnerForegroundColor}"
+                            Grid.Column="1"
+                            Margin="{DynamicResource DescriptionsKeyPlainMargin}"
+                            Name="PART_Colon"
+                            Text=":" />
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{DynamicResource ForegroundColor}"
+                            Grid.Column="2"
+                            Name="{x:Static tioc:PartNames.PART_ContentPresenter}"
+                            TextBlock.LineHeight="{DynamicResource DescriptionsLineHeight}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^[ItemAlignment=Center]">
+                <Style Selector="^ /template/ Label#PART_Label">
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                    <Setter Property="Padding" Value="{DynamicResource DescriptionsKeyPadding}" />
+                </Style>
+                <Style Selector="^ /template/ TextBlock#PART_Colon">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                </Style>
+            </Style>
+            <Style Selector="^[ItemAlignment=Left]">
+                <Style Selector="^ /template/ Label#PART_Label">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                    <Setter Property="Padding" Value="{DynamicResource DescriptionsKeyPadding}" />
+                </Style>
+                <Style Selector="^ /template/ TextBlock#PART_Colon">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                </Style>
+            </Style>
+            <Style Selector="^[ItemAlignment=Justify]">
+                <Style Selector="^ /template/ Label#PART_Label">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                    <Setter Property="Padding" Value="{DynamicResource DescriptionsKeyPadding}" />
+                </Style>
+                <Style Selector="^ /template/ TextBlock#PART_Colon">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                </Style>
+            </Style>
+            <Style Selector="^[ItemAlignment=Plain]">
+                <Style Selector="^ /template/ TextBlock#PART_Colon">
+                    <Setter Property="IsVisible" Value="{TemplateBinding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </Style>
+            </Style>
+        </Style>
+        <Style Selector="^:vertical">
+            <Setter Property="tioh:ClassHelper.ClassSource" Value="{Binding $parent[fa:FADescriptions]}" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="fa:FADescriptionsItem">
+                    <StackPanel>
+                        <Label
+                            Content="{TemplateBinding Label}"
+                            ContentTemplate="{TemplateBinding LabelTemplate}"
+                            DataContext="{TemplateBinding Label}"
+                            Foreground="{DynamicResource InnerForegroundColor}"
+                            Name="{x:Static fa:FALabeledContentControl.PART_Label}"
+                            Width="{TemplateBinding LabelWidth}" />
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            FontWeight="{DynamicResource DescriptionsValueFontWeight}"
+                            Foreground="{DynamicResource ForegroundColor}"
+                            Name="{x:Static tioc:PartNames.PART_ContentPresenter}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^ /template/ Label#PART_Label">
+                <Setter Property="Margin" Value="{DynamicResource DescriptionsKeyMediumMargin}" />
+                <Setter Property="FontSize" Value="{DynamicResource DescriptionsKeyMediumFontSize}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Margin" Value="{DynamicResource DescriptionsValueMediumMargin}" />
+                <Setter Property="FontSize" Value="{DynamicResource DescriptionsValueMediumFontSize}" />
+            </Style>
+            <Style Selector="^.Small">
+                <Style Selector="^ /template/ Label#PART_Label">
+                    <Setter Property="Margin" Value="{DynamicResource DescriptionsKeySmallMargin}" />
+                    <Setter Property="FontSize" Value="{DynamicResource DescriptionsKeySmallFontSize}" />
+                </Style>
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Margin" Value="{DynamicResource DescriptionsValueSmallMargin}" />
+                    <Setter Property="FontSize" Value="{DynamicResource DescriptionsValueSmallFontSize}" />
+                </Style>
+            </Style>
+            <Style Selector="^.Large">
+                <Style Selector="^ /template/ Label#PART_Label">
+                    <Setter Property="Margin" Value="{DynamicResource DescriptionsKeyLargeMargin}" />
+                    <Setter Property="FontSize" Value="{DynamicResource DescriptionsKeyLargeFontSize}" />
+                </Style>
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Margin" Value="{DynamicResource DescriptionsValueLargeMargin}" />
+                    <Setter Property="FontSize" Value="{DynamicResource DescriptionsValueLargeFontSize}" />
+                </Style>
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

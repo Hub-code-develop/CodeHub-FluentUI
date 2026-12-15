@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<SolidColorBrush Color="Transparent" x:Key="PaginationButtonDefaultBackground" />
+            <SolidColorBrush Color="#333333" x:Key="PaginationButtonDefaultForeground" />
+            <SolidColorBrush Color="#999999" x:Key="PaginationButtonIconForeground" />
+            <SolidColorBrush Color="#F5F5F5" x:Key="PaginationButtonPointeroverBackground" />
+            <SolidColorBrush Color="#E8E8E8" x:Key="PaginationButtonPressedBackground" />
+            <SolidColorBrush
+                Color="{DynamicResource SystemAccentColor}"
+                Opacity="0.7"
+                x:Key="PaginationButtonSelectedBackground" />
+            <SolidColorBrush Color="#FFFFFF" x:Key="PaginationButtonSelectedForeground" />
+</ResourceDictionary>

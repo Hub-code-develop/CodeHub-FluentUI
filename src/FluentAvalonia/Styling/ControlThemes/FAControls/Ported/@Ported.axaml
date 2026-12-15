@@ -1,0 +1,20 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        CodeHub 从 TioUi 移植的控件模板（已改为 FA 前缀 + Fluent 系统资源）。
+        保持与原 TioUi 控件行为一致，视觉资源跟随 Fluent 主题。
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/NavMenuStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/FormStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/DescriptionsStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/PaginationStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/SelectionListStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/TreeComboBoxStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/PathPickerStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/TioExpanderStyles.axaml" />
+        <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/IconButtonStyles.axaml" />
+        <MergeResourceInclude Source="/UI/Controls/PortedControls/ContentExpander.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

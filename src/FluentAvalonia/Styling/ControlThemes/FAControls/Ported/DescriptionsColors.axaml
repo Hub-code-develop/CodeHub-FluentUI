@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<SolidColorBrush Color="#1C1F23" x:Key="SemiColorText0" />
+            <SolidColorBrush
+                Color="#1C1F23"
+                Opacity="0.62"
+                x:Key="SemiColorText2" />
+            <SolidColorBrush
+                Color="#1C1F23"
+                Opacity="0.08"
+                x:Key="SemiColorBorder" />
+            <SolidColorBrush
+                Color="#1C1F23"
+                Opacity="0.08"
+                x:Key="BorderCardBorderBrush" />
+            <ControlTheme TargetType="Border" x:Key="CardBorder">
+                <Setter Property="BorderBrush" Value="#1C1F23" />
+                <Setter Property="BorderThickness" Value="1" />
+            </ControlTheme>
+</ResourceDictionary>
