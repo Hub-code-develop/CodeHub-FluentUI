@@ -64,7 +64,7 @@ public class FANavMenuItem : HeaderedItemsControl
     public static readonly StyledProperty<double> SubMenuIndentProperty =
         FANavMenu.SubMenuIndentProperty.AddOwner<FANavMenuItem>();
 
-    internal static readonly DirectProperty<FANavMenuItem, int> LevelProperty =
+    public static readonly DirectProperty<FANavMenuItem, int> LevelProperty =
         AvaloniaProperty.RegisterDirect<FANavMenuItem, int>(
             nameof(Level), o => o.Level, (o, v) => o.Level = v);
 

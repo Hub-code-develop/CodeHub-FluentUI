@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
 using Avalonia.Controls;
@@ -19,7 +19,7 @@ public class SizeAnimationHelper : AvaloniaObject
             .RegisterAttached<SizeAnimationHelper, Control, SizeAnimationHelperAnimationGeneratorDelegate>(
                 "CreateAnimation", CreateAnimationPropertyDefaultValue);
 
-    internal static readonly AttachedProperty<CancellationTokenSource?> AnimationCancellationTokenSourceProperty =
+    public static readonly AttachedProperty<CancellationTokenSource?> AnimationCancellationTokenSourceProperty =
         AvaloniaProperty.RegisterAttached<SizeAnimationHelper, Control, CancellationTokenSource?>(
             "AnimationCancellationTokenSource");
 
