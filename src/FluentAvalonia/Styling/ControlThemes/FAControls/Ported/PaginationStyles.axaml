@@ -29,7 +29,6 @@
     <x:String x:Key="STRING_PAGINATION_JUMP_TO">跳至</x:String>
     <x:String x:Key="STRING_PAGINATION_PAGE">页</x:String>
 
-    <FontWeight x:Key="TextBlockTitleFontWeight">600</FontWeight>
 
     <ControlTheme TargetType="PathIcon" x:Key="InnerPathIcon">
         <Setter Property="Width" Value="16" />

@@ -1,33 +1,4 @@
-﻿namespace TioUi.Common;
-
-public enum DesktopType
-{
-    Windows,
-    MacOs,
-    Linux,
-    FreeBSD,
-    Unknown,
-    Undefine
-}
-
-public enum DialogMode
-{
-    Info,
-    Warning,
-    Error,
-    Question,
-    None,
-    Success
-}
-
-public enum DialogButton
-{
-    None,
-    OK,
-    OKCancel,
-    YesNo,
-    YesNoCancel
-}
+namespace TioUi.Common;
 
 public enum Position
 {
@@ -57,13 +28,4 @@ public enum ItemAlignment
     Justify,
     Left,
     Plain,
-}
-
-public enum DialogResult
-{
-    Cancel,
-    No,
-    None,
-    OK,
-    Yes,
 }
