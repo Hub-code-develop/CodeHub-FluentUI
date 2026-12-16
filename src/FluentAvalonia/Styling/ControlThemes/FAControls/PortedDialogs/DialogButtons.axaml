@@ -1,0 +1,61 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 移植自 TioUi DialogShared.axaml：对话框/浮层的关闭按钮主题。
+         原文件把 OverlayCloseButton/CloseButton 定义在 DialogShared，移植对话框模板时
+         漏掉 → 弹窗里所有 Theme={DynamicResource OverlayCloseButton/SolidButton} 的
+         Button 拿不到 ControlTheme → 没有模板 → 点击无反应。 -->
+    <ControlTheme TargetType="Button" x:Key="OverlayCloseButton">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="Button">
+                <Border
+                    Background="Transparent"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Padding="{TemplateBinding Padding}">
+                    <PathIcon
+                        Data="{DynamicResource Close}"
+                        Foreground="{DynamicResource InnerForegroundColor}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Width="12" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        BasedOn="{StaticResource OverlayCloseButton}"
+        TargetType="Button"
+        x:Key="CloseButton">
+        <Style Selector="^:pointerover /template/ PathIcon">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 标准对话框的确定/取消/是/否按钮主题。BasedOn 隐式 Button（由 FluentAvaloniaTheme 提供），
+         缺了它这些按钮没有 ControlTheme → 模板为空 → 点击无反应。 -->
+    <ControlTheme
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button"
+        x:Key="SolidButton">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="{DynamicResource SystemAccentColor}" />
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColorDark1}" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColorDark2}" />
+        </Style>
+        <Style Selector="^.Danger /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="#f8f9fa" />
+            <Setter Property="Background" Value="{DynamicResource DangerButtonDefaultBackground}" />
+        </Style>
+    </ControlTheme>
+
+    <FontFamily x:Key="TioFontFamily">avares://FluentAvalonia/Assets#AlimamaFangYuanTi</FontFamily>
+</ResourceDictionary>

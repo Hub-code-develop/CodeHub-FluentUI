@@ -86,6 +86,8 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/SkeletonStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/Ported/@Ported.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/PortedDialogs/Dialog.axaml" />
+                <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/PortedDialogs/DialogButtons.axaml" />
+
                 <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/PortedDialogs/DialogWindows.axaml" />
 
                 <MergeResourceInclude Source="/Styling/ControlThemes/FAControls/PortedDialogs/Drawer.axaml" />
