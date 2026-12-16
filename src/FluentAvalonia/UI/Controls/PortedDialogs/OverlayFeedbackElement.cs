@@ -1,3 +1,4 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -55,10 +56,36 @@ public abstract class FAOverlayFeedbackElement : ContentControl
         remove => RemoveHandler(ClosedEvent, value);
     }
 
+    // 已通过反射订阅 RequestClose 的 DataContext，换 DataContext 时要退订
+    private object? _reflectedContext;
+
     private void OnDataContextChange(AvaloniaPropertyChangedEventArgs<object?> args)
     {
         if (args.OldValue.Value is FAIDialogContext oldContext) oldContext.RequestClose -= OnContextRequestClose;
         if (args.NewValue.Value is FAIDialogContext newContext) newContext.RequestClose += OnContextRequestClose;
+
+        // 兼容仍实现 TioUi.Common.Interfaces.IDialogContext 的 ViewModel：
+        // 库不能引用 TioUi 程序集，因此用反射按事件名订阅 RequestClose。
+        // 这样 Cancel() 触发的 RequestClose 能关闭 FA 对话框（之前接口分裂导致点了不关）。
+        UnsubscribeReflected();
+        var dc = args.NewValue.Value;
+        if (dc is not null and not FAIDialogContext)
+        {
+            var ev = dc.GetType().GetEvent("RequestClose");
+            if (ev is not null && ev.EventHandlerType == typeof(EventHandler<object?>))
+            {
+                ev.AddEventHandler(dc, OnContextRequestClose);
+                _reflectedContext = dc;
+            }
+        }
+    }
+
+    private void UnsubscribeReflected()
+    {
+        if (_reflectedContext is null) return;
+        var ev = _reflectedContext.GetType().GetEvent("RequestClose");
+        ev?.RemoveEventHandler(_reflectedContext, OnContextRequestClose);
+        _reflectedContext = null;
     }
 
     protected virtual void OnElementClosing(object? sender, object? args)
@@ -74,6 +101,7 @@ public abstract class FAOverlayFeedbackElement : ContentControl
     protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromLogicalTree(e);
+        UnsubscribeReflected();
         Content = null;
     }
 
