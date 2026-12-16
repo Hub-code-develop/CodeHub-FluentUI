@@ -14,7 +14,7 @@
   -->
   <PropertyGroup>
     <PackageId>CodeHub-FluentUI</PackageId>
-    <Version>3.1.0-codehub.5</Version>
+    <Version>3.1.0-codehub.6</Version>
     <Authors>CodeHub-develop</Authors>
     <Company>CodeHub-develop</Company>
     <Product>CodeHub FluentUI</Product>
