@@ -1,0 +1,251 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:fa="using:FluentAvalonia.UI.Controls" xmlns:tiohelp="using:TioUi.Common.Helpers" xmlns:tiocv="using:TioUi.Common.Converter"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  背景色  -->
+
+    <Thickness x:Key="DrawerMargin">8</Thickness>
+    <Thickness x:Key="DrawerBorderThickness">1</Thickness>
+    <CornerRadius x:Key="DrawerCornerRadius">12</CornerRadius>
+
+    <!--  字体权重  -->
+
+    <ControlTheme TargetType="fa:FACustomDrawerControl" x:Key="{x:Type fa:FACustomDrawerControl}">
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Padding" Value="{DynamicResource DrawerMargin}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource DrawerBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource DrawerCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="fa:FACustomDrawerControl">
+                <Panel>
+                    <Border
+                        Background="{DynamicResource PopupBackgroundColor}"
+                        BorderBrush="{DynamicResource PopupBorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness,
+                                                          Converter={tiocv:ThicknessMixerConverter Left}}"
+                        ClipToBounds="False"
+                        CornerRadius="{TemplateBinding CornerRadius,
+                                                       Converter={tiocv:CornerRadiusMixerConverter Left}}"
+                        Focusable="True"
+                        HorizontalAlignment="Stretch"
+                        IsHitTestVisible="True"
+                        Margin="{TemplateBinding Padding,
+                                                 Converter={tiocv:ThicknessMixerConverter Left}}"
+                        Name="PART_Root"
+                        Padding="0"
+                        Theme="{DynamicResource CardBorder}"
+                        VerticalAlignment="Stretch">
+                        <Border ClipToBounds="True" CornerRadius="{Binding #PART_Root.CornerRadius}">
+                            <Grid RowDefinitions="Auto, *">
+                                <ScrollViewer
+                                    Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    HorizontalScrollBarVisibility="{Binding (ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"
+                                    VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentPresenter Content="{TemplateBinding Content}" Name="PART_ContentPresenter" />
+                                </ScrollViewer>
+                                <Grid ColumnDefinitions="*, Auto" Grid.Row="0">
+                                    <Panel
+                                        Background="Transparent"
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="2"
+                                        Name="{x:Static fa:FADialogControlBase.PART_TitleArea}" />
+                                    <Button
+                                        DockPanel.Dock="Right"
+                                        Grid.Column="1"
+                                        Margin="0,24,24,0"
+                                        Name="PART_CloseButton"
+                                        Theme="{DynamicResource OverlayCloseButton}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Border>
+                    <fa:FADialogResizer IsVisible="{TemplateBinding CanResize}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^[Position=Right] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Left}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Left}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Left}}" />
+        </Style>
+        <Style Selector="^[Position=Left] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Right}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Right}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Right}}" />
+        </Style>
+        <Style Selector="^[Position=Top] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Bottom}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+        </Style>
+        <Style Selector="^[Position=Bottom] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Top}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Top}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Top}}" />
+        </Style>
+        <Style Selector="^[Position=Top] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+            <Setter Property="ResizeDirection" Value="Bottom" />
+        </Style>
+        <Style Selector="^[Position=Bottom] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Top}}" />
+            <Setter Property="ResizeDirection" Value="Top" />
+        </Style>
+        <Style Selector="^[Position=Left] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Right}}" />
+            <Setter Property="ResizeDirection" Value="Right" />
+        </Style>
+        <Style Selector="^[Position=Right] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Left}}" />
+            <Setter Property="ResizeDirection" Value="Left" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme TargetType="fa:FAStandardDrawerControl" x:Key="{x:Type fa:FAStandardDrawerControl}">
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Padding" Value="{DynamicResource DrawerMargin}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource DrawerBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource DrawerCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="fa:FAStandardDrawerControl">
+                <Panel>
+                    <Border
+                        Background="{DynamicResource PopupBackgroundColor}"
+                        BorderBrush="{DynamicResource PopupBorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness,
+                                                          Converter={tiocv:ThicknessMixerConverter Left}}"
+                        ClipToBounds="False"
+                        CornerRadius="{TemplateBinding CornerRadius,
+                                                       Converter={tiocv:CornerRadiusMixerConverter Left}}"
+                        Focusable="True"
+                        HorizontalAlignment="Stretch"
+                        IsHitTestVisible="True"
+                        Margin="{TemplateBinding Padding,
+                                                 Converter={tiocv:ThicknessMixerConverter Left}}"
+                        Name="PART_Root"
+                        Padding="0"
+                        Theme="{DynamicResource CardBorder}"
+                        VerticalAlignment="Stretch">
+                        <Border ClipToBounds="True" CornerRadius="{Binding #PART_Root.CornerRadius}">
+                            <Grid RowDefinitions="Auto, *, Auto">
+                                <ScrollViewer
+                                    Grid.Row="1"
+                                    HorizontalScrollBarVisibility="{Binding (ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"
+                                    VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentPresenter
+                                        Content="{TemplateBinding Content}"
+                                        Margin="24,8"
+                                        Name="PART_ContentPresenter" />
+                                </ScrollViewer>
+                                <Grid ColumnDefinitions=" *, Auto" Grid.Row="0">
+                                    <Button
+                                        Command="{TemplateBinding TitleCommand}"
+                                        Content="{TemplateBinding Title}"
+                                        FontSize="16"
+                                        FontWeight="{DynamicResource TextBlockTitleFontWeight}"
+                                        Grid.Column="0"
+                                        HorizontalAlignment="Left"
+                                        IsVisible="{TemplateBinding Title,
+                                                                     Converter={x:Static ObjectConverters.IsNotNull}}"
+                                        Margin="18,18,0,0"
+                                        Name="PART_Title"
+                                        Padding="6"
+                                        Theme="{StaticResource TransparentButton}"
+                                        VerticalAlignment="Center" />
+                                    <Button
+                                        DockPanel.Dock="Right"
+                                        Grid.Column="1"
+                                        Margin="0,24,24,0"
+                                        Name="{x:Static fa:FADrawerControlBase.PART_CloseButton}"
+                                        Theme="{DynamicResource OverlayCloseButton}" />
+                                </Grid>
+                                <StackPanel
+                                    Grid.Row="2"
+                                    HorizontalAlignment="Right"
+                                    Margin="24,0,24,24"
+                                    Orientation="Horizontal">
+                                    <Button Margin="8,0,0,0" Name="{x:Static fa:FAStandardDialogControl.PART_CancelButton}" />
+                                    <Button Margin="8,0,0,0" Name="{x:Static fa:FAStandardDialogControl.PART_NoButton}" />
+                                    <Button Margin="8,0,0,0" Name="{x:Static fa:FAStandardDialogControl.PART_YesButton}" />
+                                    <Button Margin="8,0,0,0" Name="{x:Static fa:FAStandardDialogControl.PART_OKButton}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Border>
+                    <fa:FADialogResizer IsVisible="{TemplateBinding CanResize}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ Button#PART_CancelButton">
+            <Setter Property="Grid.Column" Value="0" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Cancel}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_NoButton">
+            <Setter Property="Grid.Column" Value="1" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            <Setter Property="Content" Value="{DynamicResource Lang.No}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_YesButton">
+            <Setter Property="Grid.Column" Value="2" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Yes}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_OKButton">
+            <Setter Property="Grid.Column" Value="3" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Ok}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^[Position=Right] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Left}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Left}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Left}}" />
+        </Style>
+        <Style Selector="^[Position=Left] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Right}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Right}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Right}}" />
+        </Style>
+        <Style Selector="^[Position=Top] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Bottom}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+        </Style>
+        <Style Selector="^[Position=Bottom] /template/ Border#PART_Root">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Top}}" />
+            <Setter Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius, Converter={tiocv:CornerRadiusMixerConverter Top}}" />
+            <Setter Property="BorderThickness" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BorderThickness, Converter={tiocv:ThicknessMixerConverter Top}}" />
+        </Style>
+        <Style Selector="^[Position=Top] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Bottom}}" />
+            <Setter Property="ResizeDirection" Value="Bottom" />
+        </Style>
+        <Style Selector="^[Position=Bottom] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Top}}" />
+            <Setter Property="ResizeDirection" Value="Top" />
+        </Style>
+        <Style Selector="^[Position=Left] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Right}}" />
+            <Setter Property="ResizeDirection" Value="Right" />
+        </Style>
+        <Style Selector="^[Position=Right] /template/ fa|FADialogResizer">
+            <Setter Property="Margin" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Padding, Converter={tiocv:ThicknessMixerConverter Left}}" />
+            <Setter Property="ResizeDirection" Value="Left" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

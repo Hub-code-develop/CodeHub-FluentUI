@@ -1,0 +1,329 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:fa="using:FluentAvalonia.UI.Controls"
+                    xmlns:tiocv="using:TioUi.Common.Converter" xmlns:tiohelp="using:TioUi.Common.Helpers">
+
+
+    <ControlTheme TargetType="fa:FACustomDialogWindow" x:Key="{x:Type fa:FACustomDialogWindow}">
+        <Setter Property="Title" Value="{x:Null}" />
+        <Setter Property="Background" Value="{DynamicResource PopupBackgroundColor}" />
+        <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource PopupBackgroundColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource WindowDefaultForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
+        <Setter Property="FontWeight" Value="{DynamicResource TioFontWeight}" />
+        <Setter Property="FontFamily" Value="{DynamicResource TioFontFamily}" />
+        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="SizeToContent" Value="WidthAndHeight" />
+        <Setter Property="WindowStartupLocation" Value="CenterOwner" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="1" />
+        <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+        <Setter Property="WindowDecorations">
+            <OnPlatform>
+                <OnPlatform.Windows>
+                    <WindowDecorations>Full</WindowDecorations>
+                </OnPlatform.Windows>
+                <OnPlatform.Default>
+                    <WindowDecorations>BorderOnly</WindowDecorations>
+                </OnPlatform.Default>
+            </OnPlatform>
+        </Setter>
+        <Setter Property="CanResize" Value="False" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="fa:FACustomDialogWindow">
+                <Panel>
+                    <Border IsHitTestVisible="False" Name="PART_TransparencyFallback" />
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BackgroundSizing="InnerBorderEdge"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{OnPlatform Default=0,
+                                                  Linux=10}"
+                        IsHitTestVisible="False" />
+                    <Panel Background="Transparent" Margin="{TemplateBinding WindowDecorationMargin}" />
+                    <VisualLayerManager>
+                        <Grid RowDefinitions="Auto, *">
+                            <ScrollViewer
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                HorizontalScrollBarVisibility="{Binding (ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"
+                                VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
+                                <ContentPresenter Content="{TemplateBinding Content}" />
+                            </ScrollViewer>
+                            <Grid ColumnDefinitions="*, Auto" Grid.Row="0">
+                                <Panel
+                                    Background="Transparent"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Name="PART_TitleArea" />
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="{DynamicResource TextBlockTitleFontWeight}"
+                                    Grid.Column="0"
+                                    Margin="24,24,0,0"
+                                    Text="{TemplateBinding Title}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                                <Button
+                                    Grid.Column="1"
+                                    Margin="0,24,24,0"
+                                    Name="PART_CloseButton"
+                                    Theme="{DynamicResource CloseButton}" />
+                            </Grid>
+
+                        </Grid>
+                    </VisualLayerManager>
+                    <fa:FAWindowResizer IsVisible="{TemplateBinding IsManagedResizerVisible}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+
+    <ControlTheme TargetType="fa:FAStandardDialogWindow" x:Key="{x:Type fa:FAStandardDialogWindow}">
+        <Setter Property="Title" Value="{x:Null}" />
+        <Setter Property="Background" Value="{DynamicResource PopupBackgroundColor}" />
+        <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource PopupBackgroundColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource WindowDefaultForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
+        <Setter Property="FontWeight" Value="{DynamicResource TioFontWeight}" />
+        <Setter Property="FontFamily" Value="{DynamicResource TioFontFamily}" />
+        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="SizeToContent" Value="WidthAndHeight" />
+        <Setter Property="WindowStartupLocation" Value="CenterOwner" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="1" />
+        <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+
+        <Setter Property="MinWidth" Value="{DynamicResource DialogMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DialogMinHeight}" />
+        <Setter Property="WindowDecorations">
+            <OnPlatform>
+                <OnPlatform.Windows>
+                    <WindowDecorations>Full</WindowDecorations>
+                </OnPlatform.Windows>
+                <OnPlatform.Default>
+                    <WindowDecorations>BorderOnly</WindowDecorations>
+                </OnPlatform.Default>
+            </OnPlatform>
+        </Setter>
+        <Setter Property="CanResize" Value="False" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="fa:FAStandardDialogWindow">
+                <Panel>
+                    <Border IsHitTestVisible="False" Name="PART_TransparencyFallback" />
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BackgroundSizing="InnerBorderEdge"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        IsHitTestVisible="False" />
+                    <Panel Background="Transparent" Margin="{TemplateBinding WindowDecorationMargin}" />
+                    <VisualLayerManager>
+                        <Grid RowDefinitions="Auto, *, Auto">
+                            <ScrollViewer
+                                Grid.Row="1"
+                                HorizontalScrollBarVisibility="{Binding (ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"
+                                Margin="24,8"
+                                VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
+                                <ContentPresenter Content="{TemplateBinding Content}" Name="PART_ContentPresenter" />
+                            </ScrollViewer>
+                            <Grid
+                                ColumnDefinitions="Auto, *, Auto"
+                                Grid.Row="0"
+                                Name="PART_Header">
+                                <Panel
+                                    Background="Transparent"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="3"
+                                    Name="PART_TitleArea" />
+                                <PathIcon
+                                    Classes="ExtraLarge"
+                                    Grid.Column="0"
+                                    Margin="24,24,8,0"
+                                    Name="PART_Icon"
+                                    Theme="{StaticResource InnerPathIcon}"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    FontSize="16"
+                                    FontWeight="{DynamicResource TextBlockTitleFontWeight}"
+                                    Grid.Column="1"
+                                    IsHitTestVisible="False"
+                                    IsVisible="{TemplateBinding Title,
+                                                                Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Margin="0,24,0,0"
+                                    Name="PART_Title"
+                                    Text="{TemplateBinding Title}"
+                                    TextWrapping="Wrap"
+                                    VerticalAlignment="Center" />
+                                <Button
+                                    DockPanel.Dock="Right"
+                                    Grid.Column="2"
+                                    Margin="0,24,24,0"
+                                    Name="PART_CloseButton"
+                                    Theme="{DynamicResource CloseButton}" />
+                            </Grid>
+                            <StackPanel
+                                Grid.Row="2"
+                                HorizontalAlignment="Right"
+                                Margin="24,0,24,24"
+                                Name="PART_Footer"
+                                Orientation="Horizontal">
+                                <Button Margin="8,0,0,0" Name="PART_CancelButton" />
+                                <Button Margin="8,0,0,0" Name="PART_NoButton" />
+                                <Button Margin="8,0,0,0" Name="PART_YesButton" />
+                                <Button Margin="8,0,0,0" Name="PART_OKButton" />
+                            </StackPanel>
+
+                        </Grid>
+                    </VisualLayerManager>
+                    <fa:FAWindowResizer IsVisible="{TemplateBinding IsManagedResizerVisible}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ Button#PART_CancelButton">
+            <Setter Property="Grid.Column" Value="0" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Cancel}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_NoButton">
+            <Setter Property="Grid.Column" Value="1" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            <Setter Property="Content" Value="{DynamicResource Lang.No}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_YesButton">
+            <Setter Property="Grid.Column" Value="2" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Yes}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_OKButton">
+            <Setter Property="Grid.Column" Value="3" />
+            <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            <Setter Property="Content" Value="{DynamicResource Lang.Ok}" />
+            <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+        </Style>
+        <Style Selector="^[Mode=None]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ TextBlock#PART_Title">
+                <Setter Property="Margin" Value="24 24 0 0" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+        <Style Selector="^[Mode=Info]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="True" />
+                <Setter Property="Data" Value="{DynamicResource DialogInformationIconGlyph}" />
+                <Setter Property="Foreground" Value="{DynamicResource SemiBlue6}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+        <Style Selector="^[Mode=Warning]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="True" />
+                <Setter Property="Data" Value="{DynamicResource DialogWarningIconGlyph}" />
+                <Setter Property="Foreground" Value="{DynamicResource SemiOrange6}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Warning" />
+                <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Warning" />
+                <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+                <Setter Property="Theme" Value="{DynamicResource SolidButton}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+        <Style Selector="^[Mode=Error]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="True" />
+                <Setter Property="Data" Value="{DynamicResource DialogErrorIconGlyph}" />
+                <Setter Property="Foreground" Value="{DynamicResource SemiRed6}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+        <Style Selector="^[Mode=Question]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="True" />
+                <Setter Property="Data" Value="{DynamicResource DialogQuestionIconGlyph}" />
+                <Setter Property="Foreground" Value="{DynamicResource SemiBlue6}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Primary" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+        <Style Selector="^[Mode=Success]">
+            <Style Selector="^ /template/ PathIcon#PART_Icon">
+                <Setter Property="IsVisible" Value="True" />
+                <Setter Property="Data" Value="{DynamicResource DialogSuccessIconGlyph}" />
+                <Setter Property="Foreground" Value="{DynamicResource SemiGreen6}" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_OKButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Success" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_YesButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Success" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_NoButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Danger" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_CancelButton">
+                <Setter Property="tiohelp:ClassHelper.Classes" Value="Tertiary" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

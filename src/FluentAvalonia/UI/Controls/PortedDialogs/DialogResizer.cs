@@ -18,7 +18,7 @@ public class FADialogResizer : TemplatedControl
 
     public static readonly StyledProperty<FAResizeDirection> ResizeDirectionProperty =
         AvaloniaProperty.Register<FADialogResizer, FAResizeDirection>(
-            nameof(FAResizeDirection), FAResizeDirection.All);
+            nameof(ResizeDirection), FAResizeDirection.All);
 
     private Thumb? _bottom;
     private Thumb? _bottomLeft;
@@ -39,7 +39,7 @@ public class FADialogResizer : TemplatedControl
     /// <summary>
     /// Defines what direction the dialog is allowed to be resized.
     /// </summary>
-    public FAResizeDirection FAResizeDirection
+    public FAResizeDirection ResizeDirection
     {
         get => GetValue(ResizeDirectionProperty);
         set => SetValue(ResizeDirectionProperty, value);
@@ -61,7 +61,7 @@ public class FADialogResizer : TemplatedControl
         _topRight = e.NameScope.Find<Thumb>(PART_TopRight);
         _bottomLeft = e.NameScope.Find<Thumb>(PART_BottomLeft);
         _bottomRight = e.NameScope.Find<Thumb>(PART_BottomRight);
-        UpdateThumbVisibility(FAResizeDirection);
+        UpdateThumbVisibility(ResizeDirection);
     }
 
     private void UpdateThumbVisibility(FAResizeDirection direction)
