@@ -56,8 +56,12 @@ public abstract class FAOverlayFeedbackElement : ContentControl
         remove => RemoveHandler(ClosedEvent, value);
     }
 
-    // 已通过反射订阅 RequestClose 的 DataContext，换 DataContext 时要退订
+    // 已通过反射订阅 RequestClose 的 DataContext，换 DataContext 时要退订。
+    // 必须保存委托实例：AddEventHandler/RemoveEventHandler 要求委托的实际类型精确匹配
+    // 事件的 EventHandlerType；直接传方法组会被推断成 Action<object,object> 而在运行时抛
+    // "Object of type Action`2 cannot be converted to EventHandler`1"。
     private object? _reflectedContext;
+    private EventHandler<object?>? _reflectedHandler;
 
     private void OnDataContextChange(AvaloniaPropertyChangedEventArgs<object?> args)
     {
@@ -74,7 +78,9 @@ public abstract class FAOverlayFeedbackElement : ContentControl
             var ev = dc.GetType().GetEvent("RequestClose");
             if (ev is not null && ev.EventHandlerType == typeof(EventHandler<object?>))
             {
-                ev.AddEventHandler(dc, OnContextRequestClose);
+                // 显式构造正确类型的委托，不能传方法组（会被推断成 Action<object,object>）
+                _reflectedHandler = OnContextRequestClose;
+                ev.AddEventHandler(dc, _reflectedHandler);
                 _reflectedContext = dc;
             }
         }
@@ -84,8 +90,10 @@ public abstract class FAOverlayFeedbackElement : ContentControl
     {
         if (_reflectedContext is null) return;
         var ev = _reflectedContext.GetType().GetEvent("RequestClose");
-        ev?.RemoveEventHandler(_reflectedContext, OnContextRequestClose);
+        if (ev is not null && _reflectedHandler is not null)
+            ev.RemoveEventHandler(_reflectedContext, _reflectedHandler);
         _reflectedContext = null;
+        _reflectedHandler = null;
     }
 
     protected virtual void OnElementClosing(object? sender, object? args)
